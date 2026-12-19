@@ -18,20 +18,9 @@
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<script>
-			// Runs before first paint so the page never flashes the wrong theme.
-			(() => {
-				let saved = null;
-				try {
-					saved = localStorage.getItem("theme");
-				} catch {}
-				const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-				document.documentElement.dataset.theme = dark ? "dark" : "light";
-			})();
-		</script>
-		<script type="module" crossorigin src="/assets/index-CrCuLUKx.js"></script>
+		<script type="module" crossorigin src="/assets/index-Bx1_bAIZ.js"></script>
 		<link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
-		<link rel="stylesheet" crossorigin href="/assets/index-P0rcYl2T.css">
+		<link rel="stylesheet" crossorigin href="/assets/index-D5Dgg2PR.css">
 	</head>
 	<body>
 		<div id="root"></div>
