@@ -1,20 +1,53 @@
 import { Toggle, Tooltip } from "radix-ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaMoon, FaSun } from "react-icons/fa6";
+
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+// Storage can be blocked; the theme still works, it just isn't remembered.
+const readChoice = () => {
+	try {
+		return localStorage.getItem("theme");
+	} catch {
+		return null;
+	}
+};
+
+const saveChoice = (theme: string | null) => {
+	try {
+		if (theme) localStorage.setItem("theme", theme);
+		else localStorage.removeItem("theme");
+	} catch {
+		// See above.
+	}
+};
+
+const systemTheme = () => (systemDark.matches ? "dark" : "light");
 
 export const ThemeToggle = () => {
 	// index.html sets the initial theme before React loads.
-	const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+	const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? systemTheme());
+	const dark = theme === "dark";
+
+	useEffect(() => {
+		document.documentElement.dataset.theme = theme;
+	}, [theme]);
+
+	// Follow the system, unless the visitor picked the opposite theme.
+	useEffect(() => {
+		const followSystem = () => {
+			if (readChoice() === systemTheme()) saveChoice(null);
+			if (!readChoice()) setTheme(systemTheme());
+		};
+		followSystem();
+		systemDark.addEventListener("change", followSystem);
+		return () => systemDark.removeEventListener("change", followSystem);
+	}, []);
 
 	const changeTheme = (nextDark: boolean) => {
-		const theme = nextDark ? "dark" : "light";
-		document.documentElement.dataset.theme = theme;
-		try {
-			localStorage.setItem("theme", theme);
-		} catch {
-			// Storage can be blocked; the theme still applies to this visit.
-		}
-		setDark(nextDark);
+		const next = nextDark ? "dark" : "light";
+		saveChoice(next === systemTheme() ? null : next);
+		setTheme(next);
 	};
 
 	const Icon = dark ? FaSun : FaMoon;
