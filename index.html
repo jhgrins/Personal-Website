@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Josette Grinslade</title>
+		<meta
+			name="description"
+			content="Josette Grinslade is a software engineer passionate about crafts, cats and spreading whimsy."
+		/>
+		<meta property="og:title" content="Josette Grinslade" />
+		<meta
+			property="og:description"
+			content="Software engineer passionate about crafts, cats and spreading whimsy."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://josettegrinslade.com/" />
+		<link rel="icon" href="/favicon.ico" />
+		<script>
+			// Runs before first paint so the page never flashes the wrong theme.
+			(() => {
+				let saved = null;
+				try {
+					saved = localStorage.getItem("theme");
+				} catch {}
+				const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+				document.documentElement.dataset.theme = dark ? "dark" : "light";
+			})();
+		</script>
+	</head>
+	<body>
+		<div id="root"></div>
+		<noscript>
+			<h1>Josette Grinslade</h1>
+			<p>I'm a software engineer passionate about crafts, cats and spreading whimsy!</p>
+			<p>
+				<a href="https://www.linkedin.com/in/jhgrins/">LinkedIn</a>
+				<a href="https://github.com/jhgrins">GitHub</a>
+			</p>
+		</noscript>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
+</html>

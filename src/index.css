@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/* Light theme: https://www.happyhues.co/palettes/15 */
+:root {
+	color-scheme: light;
+	--page: #faeee7;
+	--trim: #ffc6c7;
+	--card: #fffffe;
+	--ink: #33272a;
+	--muted: #594a4e;
+	--yarn: #ff8ba7;
+	--mint: #c3f0ca;
+	--on-bright: #33272a;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--page: #33272a;
+	--trim: #594a4e;
+	--card: #423438;
+	--ink: #faeee7;
+	--muted: #e0cfcb;
+}
+
+@theme inline {
+	--color-page: var(--page);
+	--color-trim: var(--trim);
+	--color-card: var(--card);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-yarn: var(--yarn);
+	--color-mint: var(--mint);
+	--color-on-bright: var(--on-bright);
+	--font-sans: "Figtree Variable", system-ui, sans-serif;
+	--font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-page font-sans text-ink antialiased;
+	}
+
+	a,
+	button {
+		@apply outline-offset-4 focus-visible:outline-3 focus-visible:outline-ink;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+}
+
+/* Crochet-style scallops along the top of the page. */
+@utility scallops {
+	height: 20px;
+	background: radial-gradient(circle at 50% 0, var(--trim) 19.5px, transparent 20px) center top /
+		40px 20px repeat-x;
+}
+
+@utility twinkle {
+	transform-box: fill-box;
+	transform-origin: center;
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation: twinkle 2.4s ease-in-out infinite;
+	}
+}
+
+@keyframes twinkle {
+	50% {
+		opacity: 0.35;
+		transform: scale(0.7);
+	}
+}

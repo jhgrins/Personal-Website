@@ -4,25 +4,39 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repo
-        uses: actions/checkout@v2.3.1
+      - name: "Checkout Repo"
+        uses: actions/checkout@v7
+
+      - name: "Set Up Node"
+        uses: actions/setup-node@v7
         with:
-          persist-credentials: false
+          node-version-file: .nvmrc
+          cache: npm
 
       - name: "Install Node Modules"
-        run: npm install
+        run: npm ci
 
       - name: "Build Site"
         run: npm run build
 
+      # Without this file, the deploy would disconnect josettegrinslade.com.
+      - name: "Check Custom Domain"
+        run: grep -qx "josettegrinslade.com" dist/CNAME
+
       - name: "Deploy Site"
-        uses: JamesIves/github-pages-deploy-action@3.7.1
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH: gh-pages
-          FOLDER: dist
+          branch: gh-pages
+          folder: dist

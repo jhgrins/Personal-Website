@@ -1,21 +1,16 @@
 # Josette's Website
 
-a personal portfolio
-
-### Client
-
-The site is bundled with several React packages. Material-UI is packaged for a styled 
-component library.
+The source for [josettegrinslade.com](https://josettegrinslade.com), built with React, TypeScript,
+Vite, Tailwind, Radix, and Motion.
 
 ## Quick Start
 
-First, download the required npm packages.
-
 ```bash
+nvm use
 npm install
+npm start
 ```
 
-Then, run the appropriate command for your purposes.
+Then open http://localhost:5173. Pushing to `main` deploys the site.
 
-```bash
-npm run [start / build]
+Colors are from [Happy Hues palette 15](https://www.happyhues.co/palettes/15).
