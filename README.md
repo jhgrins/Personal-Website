@@ -1,7 +1,7 @@
 # Josette's Website
 
 The source for [josettegrinslade.com](https://josettegrinslade.com), built with React, TypeScript,
-Vite, Tailwind, Radix, and Motion.
+Vite, Tailwind, and Motion.
 
 ## Quick Start
 

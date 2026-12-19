@@ -1,5 +1,3 @@
-import { ThemeToggle } from "./ThemeToggle";
-
 const links = [
 	{ label: "About", href: "#about" },
 	{ label: "Work", href: "#work" },
@@ -23,8 +21,6 @@ export const SiteNav = () => (
 					))}
 				</ul>
 			</nav>
-			<div aria-hidden="true" className="h-6 w-0.5 bg-ink/20" />
-			<ThemeToggle />
 		</div>
 	</header>
 );

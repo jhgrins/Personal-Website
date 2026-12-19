@@ -29,17 +29,25 @@ const measure = (container: HTMLElement): Layout | null => {
 	});
 	const from: Point = {
 		x: startBox.right - box.left,
-		y: startBox.bottom - box.top - STROKE / 2
+		y: startBox.bottom - box.top + STROKE / 2
 	};
 	const to: Point = {
 		x: endBox.left + endBox.width / 2 - box.left,
 		y: endBox.bottom - box.top - 2
 	};
 
-	return { d: buildYarnPath(from, textBox.right - box.left, gaps, to, box.width), width: box.width, height: box.height };
+	return { d: buildYarnPath(
+			startBox.left - box.left,
+			from,
+			textBox.right - box.left,
+			gaps,
+			to,
+			box.width
+		), width: box.width, height: box.height };
 };
 
 export const YarnThread = ({ containerRef }: { containerRef: RefObject<HTMLElement | null> }) => {
+	const furthest = useRef(0);
 	const pathRef = useRef<SVGPathElement>(null);
 	const [layout, setLayout] = useState<Layout | null>(null);
 	const [total, setTotal] = useState(0);
@@ -51,9 +59,16 @@ export const YarnThread = ({ containerRef }: { containerRef: RefObject<HTMLEleme
 	useEffect(() => {
 		const container = containerRef.current;
 		if (!container) return;
-		const observer = new ResizeObserver(() => setLayout(measure(container)));
+		const remeasure = () => setLayout(measure(container));
+		const observer = new ResizeObserver(remeasure);
 		observer.observe(container);
-		return () => observer.disconnect();
+		// Swapping in the web fonts moves words without always resizing the page.
+		document.fonts.addEventListener("loadingdone", remeasure);
+		document.fonts.ready.then(remeasure);
+		return () => {
+			observer.disconnect();
+			document.fonts.removeEventListener("loadingdone", remeasure);
+		};
 	}, [containerRef]);
 
 	useEffect(() => {
@@ -70,10 +85,13 @@ export const YarnThread = ({ containerRef }: { containerRef: RefObject<HTMLEleme
 		const update = () => {
 			const atBottom =
 				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-			const revealY =
-				window.innerHeight * REVEAL_AT - container.getBoundingClientRect().top;
-			const lastVisible = heights.findLastIndex((y) => y <= revealY);
-			drawn.set(atBottom ? length : Math.max(lastVisible, 0) * SAMPLE_STEP);
+			const revealY = atBottom
+				? Infinity
+				: window.innerHeight * REVEAL_AT - container.getBoundingClientRect().top;
+			// Once unwound, the yarn stays put when scrolling back up.
+			furthest.current = Math.max(furthest.current, revealY);
+			const lastVisible = heights.findLastIndex((y) => y <= furthest.current);
+			drawn.set(lastVisible === heights.length - 1 ? length : Math.max(lastVisible, 0) * SAMPLE_STEP);
 		};
 
 		update();

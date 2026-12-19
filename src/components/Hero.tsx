@@ -13,11 +13,11 @@ export const Hero = () => (
 				<a
 					href="#cats"
 					data-yarn-start
-					className="border-b-3 border-yarn font-bold"
+					className="font-bold"
 				>
 					cats
 				</a>
-				{/* Ends the line at "cats" so the yarn has a clear way out. */}
+				{/* The yarn underlines "cats", so end the line there to give it a way out. */}
 				<br />
 				and spreading{" "}
 				<span className="whitespace-nowrap">

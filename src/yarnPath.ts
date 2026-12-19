@@ -7,11 +7,13 @@ const LOOP_WIDTH = 34;
 const LOOP_HEIGHT = 40;
 
 /**
- * One continuous strand: it leaves `from`, rounds the text ending at
+ * One continuous strand: it underlines the word from
+ * `underlineStart` to `from.x`, rounds the text ending at
  * `textRight`, crosses the page through each gap
  * (with a loop in the middle), runs down the margins between gaps, and ends at `to`.
  */
 export const buildYarnPath = (
+	underlineStart: number,
 	from: Point,
 	textRight: number,
 	gaps: number[],
@@ -28,7 +30,8 @@ export const buildYarnPath = (
 
 	// Out past the text, down around it, then over to the left margin.
 	const segments = [
-		`M ${from.x} ${from.y}`,
+		`M ${underlineStart} ${from.y}`,
+		`L ${from.x} ${from.y}`,
 		`C ${(from.x + turnX) / 2} ${from.y}, ${turnX} ${from.y}, ${turnX} ${turnY}`,
 		`C ${turnX} ${firstGap + 30}, ${left} ${firstGap - 20}, ${left} ${firstGap + DROP}`
 	];

@@ -18,17 +18,6 @@
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<script>
-			// Runs before first paint so the page never flashes the wrong theme.
-			(() => {
-				let saved = null;
-				try {
-					saved = localStorage.getItem("theme");
-				} catch {}
-				const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-				document.documentElement.dataset.theme = dark ? "dark" : "light";
-			})();
-		</script>
 	</head>
 	<body>
 		<div id="root"></div>
