@@ -1,24 +1,36 @@
 export type Point = { x: number; y: number };
 
 const EDGE = 12;
+const TEXT_CLEARANCE = 24;
 const DROP = 56;
 const LOOP_WIDTH = 34;
 const LOOP_HEIGHT = 40;
 
 /**
- * One continuous strand: it leaves `from`, crosses the page through each gap
+ * One continuous strand: it leaves `from`, rounds the text ending at
+ * `textRight`, crosses the page through each gap
  * (with a loop in the middle), runs down the margins between gaps, and ends at `to`.
  */
-export const buildYarnPath = (from: Point, gaps: number[], to: Point, width: number): string => {
+export const buildYarnPath = (
+	from: Point,
+	textRight: number,
+	gaps: number[],
+	to: Point,
+	width: number
+): string => {
 	const left = EDGE;
 	const right = width - EDGE;
 	const middle = width / 2;
 	const [firstGap = from.y, ...otherGaps] = gaps;
 
-	// Drop from the word, then out to the left margin.
+	const turnX = Math.min(Math.max(from.x, textRight) + TEXT_CLEARANCE, right);
+	const turnY = from.y + 34;
+
+	// Out past the text, down around it, then over to the left margin.
 	const segments = [
 		`M ${from.x} ${from.y}`,
-		`C ${from.x} ${firstGap + 20}, ${left} ${firstGap - 20}, ${left} ${firstGap + DROP}`
+		`C ${(from.x + turnX) / 2} ${from.y}, ${turnX} ${from.y}, ${turnX} ${turnY}`,
+		`C ${turnX} ${firstGap + 30}, ${left} ${firstGap - 20}, ${left} ${firstGap + DROP}`
 	];
 
 	let x = left;

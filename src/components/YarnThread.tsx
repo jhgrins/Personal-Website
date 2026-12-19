@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 
 import { buildYarnPath, type Point } from "../yarnPath";
 
+const STROKE = 3;
 const SAMPLE_STEP = 8;
 // How far down the viewport the loose end of the yarn sits while scrolling.
 const REVEAL_AT = 0.75;
@@ -11,26 +12,31 @@ type Layout = { d: string; width: number; height: number };
 
 const measure = (container: HTMLElement): Layout | null => {
 	const start = container.querySelector("[data-yarn-start]");
+	const around = container.querySelector("[data-yarn-around]");
 	const end = container.querySelector("[data-yarn-end]");
-	if (!start || !end) return null;
+	if (!start || !around || !end) return null;
 
 	const box = container.getBoundingClientRect();
 	const startBox = start.getBoundingClientRect();
+	// A range hugs the text itself; the element's own box can be wider.
+	const text = document.createRange();
+	text.selectNodeContents(around);
+	const textBox = text.getBoundingClientRect();
 	const endBox = end.getBoundingClientRect();
 	const gaps = [...container.querySelectorAll("[data-yarn-gap]")].map((gap) => {
 		const gapBox = gap.getBoundingClientRect();
 		return gapBox.top + gapBox.height / 2 - box.top;
 	});
 	const from: Point = {
-		x: startBox.left + startBox.width / 2 - box.left,
-		y: startBox.bottom - box.top + 2
+		x: startBox.right - box.left,
+		y: startBox.bottom - box.top - STROKE / 2
 	};
 	const to: Point = {
 		x: endBox.left + endBox.width / 2 - box.left,
 		y: endBox.bottom - box.top - 2
 	};
 
-	return { d: buildYarnPath(from, gaps, to, box.width), width: box.width, height: box.height };
+	return { d: buildYarnPath(from, textBox.right - box.left, gaps, to, box.width), width: box.width, height: box.height };
 };
 
 export const YarnThread = ({ containerRef }: { containerRef: RefObject<HTMLElement | null> }) => {
@@ -93,7 +99,7 @@ export const YarnThread = ({ containerRef }: { containerRef: RefObject<HTMLEleme
 				d={layout.d}
 				fill="none"
 				stroke="var(--yarn)"
-				strokeWidth={3}
+				strokeWidth={STROKE}
 				strokeLinecap="round"
 				strokeDasharray={reducedMotion ? undefined : total || 1}
 				style={reducedMotion ? undefined : { strokeDashoffset: dashOffset }}

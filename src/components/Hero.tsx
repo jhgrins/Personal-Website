@@ -8,17 +8,20 @@ export const Hero = () => (
 			<h1 className="font-display text-6xl leading-[0.95] font-extrabold tracking-tight lg:text-8xl">
 				Josette Grinslade
 			</h1>
-			<p className="mt-6 font-display text-2xl leading-snug font-medium text-balance lg:text-3xl">
+			<p data-yarn-around className="mt-6 font-display text-2xl leading-snug font-medium text-balance lg:text-3xl">
 				I'm a software engineer passionate about crafts,{" "}
 				<a
 					href="#cats"
-					className="font-bold underline decoration-yarn decoration-4 underline-offset-4"
+					data-yarn-start
+					className="border-b-3 border-yarn font-bold"
 				>
 					cats
-				</a>{" "}
+				</a>
+				{/* Ends the line at "cats" so the yarn has a clear way out. */}
+				<br />
 				and spreading{" "}
 				<span className="whitespace-nowrap">
-					<span data-yarn-start>whimsy!</span>
+					whimsy!
 					<Sparkles />
 				</span>
 			</p>
