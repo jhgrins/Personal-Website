@@ -1,1 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="initial-scale=1,width=device-width"/><title>Josette Grinslade</title><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"/><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cookie&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Dongle:wght@300&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico"><script defer="defer" src="bundle.js"></script></head><body><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Josette Grinslade</title>
+		<meta
+			name="description"
+			content="Josette Grinslade is a software engineer passionate about crafts, cats and spreading whimsy."
+		/>
+		<meta property="og:title" content="Josette Grinslade" />
+		<meta
+			property="og:description"
+			content="Software engineer passionate about crafts, cats and spreading whimsy."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://josettegrinslade.com/" />
+		<link rel="icon" href="/favicon.ico" />
+		<script>
+			// Runs before first paint so the page never flashes the wrong theme.
+			(() => {
+				let saved = null;
+				try {
+					saved = localStorage.getItem("theme");
+				} catch {}
+				const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+				document.documentElement.dataset.theme = dark ? "dark" : "light";
+			})();
+		</script>
+		<script type="module" crossorigin src="/assets/index-DSerBPmH.js"></script>
+		<link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+		<link rel="stylesheet" crossorigin href="/assets/index-Cyj5ftUw.css">
+	</head>
+	<body>
+		<div id="root"></div>
+		<noscript>
+			<h1>Josette Grinslade</h1>
+			<p>I'm a software engineer passionate about crafts, cats and spreading whimsy!</p>
+			<p>
+				<a href="https://www.linkedin.com/in/jhgrins/">LinkedIn</a>
+				<a href="https://github.com/jhgrins">GitHub</a>
+			</p>
+		</noscript>
+	</body>
+</html>
